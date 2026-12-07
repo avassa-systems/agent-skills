@@ -1,4 +1,4 @@
-# avassa-claude-skills
+# agent-skills
 
 Claude Code skills for generating Avassa payloads: application specs, application deployments, and Strongbox vaults/secrets.
 
@@ -20,19 +20,25 @@ To get one numbered file per payload instead (as in the [Avassa application exam
 
 ## Installation
 
-This repository is a Claude Code plugin marketplace (`avassa-skills`) containing the `avassa` plugin.
+This repository is a Claude Code plugin marketplace (`avassa-skills`) containing the `avassa` plugin. The marketplace manifest is `.claude-plugin/marketplace.json`, the plugin manifest is `.claude-plugin/plugin.json`, and the skill lives in `skills/avassa-app-spec/`.
 
-From inside Claude Code:
+From inside Claude Code (2.1.275 or later):
 
 ```
-/plugin marketplace add fredrik-jansson-se/avassa-claude-skills
+/plugin install avassa --marketplace avassa-systems/agent-skills
+```
+
+Or in two steps, on any version:
+
+```
+/plugin marketplace add avassa-systems/agent-skills
 /plugin install avassa@avassa-skills
 ```
 
 Or from the shell:
 
 ```sh
-claude plugin marketplace add fredrik-jansson-se/avassa-claude-skills
+claude plugin marketplace add avassa-systems/agent-skills
 claude plugin install avassa@avassa-skills
 ```
 
@@ -41,13 +47,15 @@ Restart Claude Code (or run `/reload-plugins` if available) after installing. Th
 ### From a local clone
 
 ```sh
-git clone git@github.com:fredrik-jansson-se/avassa-claude-skills.git
+git clone git@github.com:avassa-systems/agent-skills.git
 ```
 
 ```
-/plugin marketplace add /path/to/avassa-claude-skills
+/plugin marketplace add /path/to/agent-skills
 /plugin install avassa@avassa-skills
 ```
+
+To try the plugin without installing it, start Claude Code with `claude --plugin-dir /path/to/agent-skills`.
 
 ### Manual install (without the plugin system)
 
@@ -55,7 +63,7 @@ Copy the skill directory into your personal skills folder:
 
 ```sh
 mkdir -p ~/.claude/skills
-cp -r plugins/avassa/skills/avassa-app-spec ~/.claude/skills/
+cp -r agent-skills/skills/avassa-app-spec ~/.claude/skills/
 ```
 
 ## Updating
@@ -75,19 +83,26 @@ Restart Claude Code afterwards to load the new version.
 If you installed manually, pull the repository and copy the skill directory again:
 
 ```sh
+cd /path/to/agent-skills
 git pull
-cp -r plugins/avassa/skills/avassa-app-spec ~/.claude/skills/
+cp -r skills/avassa-app-spec ~/.claude/skills/
 ```
 
 ### For maintainers
 
-Bump `version` in `plugins/avassa/.claude-plugin/plugin.json` when releasing changes, so installed copies detect the new version.
+Bump `version` in `.claude-plugin/plugin.json` when releasing changes, so installed copies detect the new version.
 
 ## Uninstalling
 
 ```
 /plugin uninstall avassa@avassa-skills
 /plugin marketplace remove avassa-skills
+```
+
+If you installed manually:
+
+```sh
+rm -rf ~/.claude/skills/avassa-app-spec
 ```
 
 ## License

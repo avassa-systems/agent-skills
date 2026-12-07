@@ -1,0 +1,14 @@
+{
+  "name": "avassa-skills",
+  "description": "Claude Code skills for generating Avassa payloads",
+  "owner": {
+    "name": "Avassa Systems"
+  },
+  "plugins": [
+    {
+      "name": "avassa",
+      "source": "./",
+      "description": "Skills for writing Avassa application specs, deployments and Strongbox vaults/secrets"
+    }
+  ]
+}
